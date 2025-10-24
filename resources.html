@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MindEase | Resources</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #cce3ff, #e2f7ff);
+      color: #2b3a55;
+      overflow-x: hidden;
+    }
+
+    header {
+      background: rgba(255, 255, 255, 0.95);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 50px;
+      backdrop-filter: blur(10px);
+    }
+
+    header h1 {
+      font-size: 28px;
+      color: #1e90ff;
+      margin: 0;
+    }
+
+    nav a {
+      color: #2b3a55;
+      text-decoration: none;
+      margin: 0 15px;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+
+    nav a:hover {
+      color: #1e90ff;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 80px 20px;
+      background: linear-gradient(to bottom, #e3f2fd, #f8fbff);
+    }
+
+    .hero h2 {
+      font-size: 42px;
+      color: #1e90ff;
+      margin-bottom: 10px;
+      animation: fadeIn 1.5s ease-in-out;
+    }
+
+    .hero p {
+      font-size: 18px;
+      color: #4b5563;
+      max-width: 800px;
+      margin: auto;
+      animation: fadeIn 2s ease-in-out;
+    }
+
+    .resource-section {
+      padding: 60px 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    .card {
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+      padding: 30px;
+      text-align: center;
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+    }
+
+    .card h3 {
+      color: #1e90ff;
+      margin-bottom: 15px;
+      font-size: 22px;
+    }
+
+    .card p {
+      font-size: 16px;
+      color: #4b5563;
+    }
+
+    footer {
+      background: #1e90ff;
+      color: white;
+      text-align: center;
+      padding: 15px 0;
+      margin-top: 40px;
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(20px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>MindEase</h1>
+    <nav>
+      <a href="index.html">Main</a>
+      <a href="home.html">Home</a>
+      <a href="selfhelp.html">Self-Help</a>
+      <a href="community.html">Community</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h2>Find Reliable Mental Health Resources</h2>
+    <p>We’ve curated a collection of trusted articles, videos, helplines, and guides to support your mental health journey. Explore the topics below and find the help you need to feel better, grow stronger, and live happier.</p>
+  </section>
+
+  <section class="resource-section">
+    <div class="card">
+      <h3>🧠 Stress Management</h3>
+      <p>Learn how to manage academic stress effectively through mindfulness techniques, breathing exercises, and time management strategies.</p>
+    </div>
+
+    <div class="card">
+      <h3>💬 Counseling & Helplines</h3>
+      <p>Access 24/7 mental health support lines and connect with professional counselors dedicated to student well-being.</p>
+    </div>
+
+    <div class="card">
+      <h3>📘 Educational Resources</h3>
+      <p>Explore articles and videos from experts explaining anxiety, depression, and self-care in a student-friendly way.</p>
+    </div>
+
+    <div class="card">
+      <h3>🧘 Guided Meditation</h3>
+      <p>Calm your mind with guided audio meditations designed to reduce stress and improve focus — ideal during exam weeks.</p>
+    </div>
+
+    <div class="card">
+      <h3>💡 Productivity Tips</h3>
+      <p>Discover evidence-based techniques to boost motivation, manage procrastination, and achieve a healthy work-life balance.</p>
+    </div>
+
+    <div class="card">
+      <h3>🌈 Community Support</h3>
+      <p>Join online forums and student groups where you can share your experiences and receive encouragement in a safe space.</p>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 MindEase | Your Mental Wellness Companion</p>
+  </footer>
+
+  <script>
+    window.addEventListener('scroll', () => {
+      document.querySelectorAll('.card').forEach(card => {
+        const rect = card.getBoundingClientRect();
+        if (rect.top < window.innerHeight - 100) {
+          card.style.opacity = '1';
+          card.style.transform = 'translateY(0)';
+        }
+      });
+    });
+  </script>
+  
+<script src="https://cdn.botpress.cloud/webchat/v3.3/inject.js"></script>
+<script src="https://files.bpcontent.cloud/2025/10/13/05/20251013053713-P1K771RH.js" defer></script>
+<script>
+  window.botpressWebChat?.init({
+    botName: 'Student Assistant',    
+    bubbleBackground: '#0078ff',     
+    showConversationsButton: true,   
+    showCloseButton: true            
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MindEase | Self-Help Tools</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #e3ffe7, #d9e7ff);
+      color: #2b3a55;
+      overflow-x: hidden;
+    }
+
+    header {
+      background: rgba(255, 255, 255, 0.95);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 50px;
+      backdrop-filter: blur(10px);
+    }
+
+    header h1 {
+      font-size: 28px;
+      color: #2e8b57;
+      margin: 0;
+    }
+
+    nav a {
+      color: #2b3a55;
+      text-decoration: none;
+      margin: 0 15px;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+
+    nav a:hover {
+      color: #2e8b57;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 80px 20px;
+      background: linear-gradient(to bottom, #eafaf1, #f5fbff);
+    }
+
+    .hero h2 {
+      font-size: 42px;
+      color: #2e8b57;
+      margin-bottom: 10px;
+      animation: fadeIn 1.5s ease-in-out;
+    }
+
+    .hero p {
+      font-size: 18px;
+      color: #4b5563;
+      max-width: 800px;
+      margin: auto;
+      animation: fadeIn 2s ease-in-out;
+    }
+
+    .tools-section {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 30px;
+      padding: 60px 20px;
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    .tool-card {
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+      padding: 30px;
+      text-align: center;
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .tool-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+    }
+
+    .tool-card h3 {
+      color: #2e8b57;
+      margin-bottom: 15px;
+      font-size: 22px;
+    }
+
+    .tool-card p {
+      font-size: 16px;
+      color: #4b5563;
+      margin-bottom: 20px;
+    }
+
+    button {
+      background: #2e8b57;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    button:hover {
+      background: #1d6b40;
+    }
+
+    .output {
+      margin-top: 15px;
+      background: #f0fff4;
+      padding: 10px;
+      border-radius: 8px;
+      color: #2b3a55;
+      font-weight: 500;
+    }
+
+    footer {
+      background: #2e8b57;
+      color: white;
+      text-align: center;
+      padding: 15px 0;
+      margin-top: 40px;
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(20px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>MindEase</h1>
+    <nav>
+      <a href="index.html">Main</a>
+      <a href="home.html">Home</a>
+      <a href="resources.html">Resources</a>
+      <a href="community.html">Community</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h2>Self-Help Tools for a Healthier Mind</h2>
+    <p>Empower yourself with simple tools and techniques to manage stress, anxiety, and negative thoughts. Practice self-care daily to strengthen your emotional resilience and inner calm.</p>
+  </section>
+
+  <section class="tools-section">
+    <div class="tool-card">
+      <h3>📝 Daily Journal</h3>
+      <p>Write down your thoughts and feelings to reflect and release emotional stress.</p>
+      <textarea id="journal" rows="4" cols="30" placeholder="Write your thoughts here..." style="width:100%;padding:10px;border-radius:8px;border:1px solid #ccc;"></textarea><br><br>
+      <button onclick="saveJournal()">Save Entry</button>
+      <div class="output" id="journalOutput"></div>
+    </div>
+
+    <div class="tool-card">
+      <h3>🌬️ Breathing Exercise</h3>
+      <p>Follow the guide to relax and calm your mind. Inhale for 4 seconds, hold for 4, and exhale for 4.</p>
+      <button onclick="startBreathing()">Start Breathing</button>
+      <div class="output" id="breatheOutput"></div>
+    </div>
+
+    <div class="tool-card">
+      <h3>🙏 Gratitude Reflection</h3>
+      <p>Think of three things you’re grateful for today and note them below.</p>
+      <input type="text" id="gratitude1" placeholder="Grateful for..." style="width:100%;padding:10px;margin-bottom:8px;border-radius:8px;border:1px solid #ccc;"><br>
+      <input type="text" id="gratitude2" placeholder="Grateful for..." style="width:100%;padding:10px;margin-bottom:8px;border-radius:8px;border:1px solid #ccc;"><br>
+      <input type="text" id="gratitude3" placeholder="Grateful for..." style="width:100%;padding:10px;margin-bottom:8px;border-radius:8px;border:1px solid #ccc;"><br>
+      <button onclick="showGratitude()">Reflect</button>
+      <div class="output" id="gratitudeOutput"></div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 MindEase | Self-Care Starts With You</p>
+  </footer>
+
+  <script>
+    function saveJournal() {
+      const text = document.getElementById("journal").value;
+      const output = document.getElementById("journalOutput");
+      if (text.trim() !== "") {
+        output.innerHTML = "✅ Your journal entry has been saved.";
+        document.getElementById("journal").value = "";
+      } else {
+        output.innerHTML = "⚠️ Please write something before saving.";
+      }
+    }
+
+    function startBreathing() {
+      const output = document.getElementById("breatheOutput");
+      output.innerHTML = "🌿 Inhale... (4s)";
+      setTimeout(() => output.innerHTML = "💨 Hold... (4s)", 4000);
+      setTimeout(() => output.innerHTML = "🌬️ Exhale... (4s)", 8000);
+      setTimeout(() => output.innerHTML = "✨ Great job! You’re calm and relaxed.", 12000);
+    }
+
+    function showGratitude() {
+      const g1 = document.getElementById("gratitude1").value;
+      const g2 = document.getElementById("gratitude2").value;
+      const g3 = document.getElementById("gratitude3").value;
+      const output = document.getElementById("gratitudeOutput");
+      if (g1 || g2 || g3) {
+        output.innerHTML = `💖 You’re grateful for:<br>• ${g1}<br>• ${g2}<br>• ${g3}`;
+      } else {
+        output.innerHTML = "⚠️ Please fill in at least one gratitude item.";
+      }
+    }
+  </script>
+
+<script src="https://cdn.botpress.cloud/webchat/v3.3/inject.js"></script>
+<script src="https://files.bpcontent.cloud/2025/10/13/05/20251013053713-P1K771RH.js" defer></script>
+<script>
+  window.botpressWebChat?.init({
+    botName: 'Student Assistant',    
+    bubbleBackground: '#0078ff',     
+    showConversationsButton: true,   
+    showCloseButton: true            
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MindEase | Community</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #e0f7fa, #e8f5e9);
+      color: #2b3a55;
+      overflow-x: hidden;
+    }
+
+    header {
+      background: rgba(255, 255, 255, 0.95);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 50px;
+      backdrop-filter: blur(10px);
+    }
+
+    header h1 {
+      font-size: 28px;
+      color: #00796b;
+      margin: 0;
+    }
+
+    nav a {
+      color: #2b3a55;
+      text-decoration: none;
+      margin: 0 15px;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+
+    nav a:hover {
+      color: #00796b;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 80px 20px;
+      background: linear-gradient(to bottom, #e0f2f1, #f8fbff);
+    }
+
+    .hero h2 {
+      font-size: 42px;
+      color: #00796b;
+      margin-bottom: 10px;
+      animation: fadeIn 1.5s ease-in-out;
+    }
+
+    .hero p {
+      font-size: 18px;
+      color: #4b5563;
+      max-width: 800px;
+      margin: auto;
+      animation: fadeIn 2s ease-in-out;
+    }
+
+    .community-container {
+      max-width: 900px;
+      margin: 50px auto;
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+      padding: 30px;
+    }
+
+    .community-container h3 {
+      color: #00796b;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .post-form {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      margin-bottom: 30px;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 15px;
+    }
+
+    button {
+      background: #00796b;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+      width: fit-content;
+      align-self: flex-end;
+    }
+
+    button:hover {
+      background: #004d40;
+    }
+
+    .post {
+      background: #f9fffc;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 15px;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+      animation: fadeIn 0.6s ease-in;
+    }
+
+    .post h4 {
+      color: #00796b;
+      margin-bottom: 8px;
+    }
+
+    .post p {
+      font-size: 15px;
+      color: #333;
+      margin: 5px 0 0;
+    }
+
+    .no-posts {
+      text-align: center;
+      color: #777;
+      margin-top: 20px;
+    }
+
+    footer {
+      background: #00796b;
+      color: white;
+      text-align: center;
+      padding: 15px 0;
+      margin-top: 40px;
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(20px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>MindEase</h1>
+    <nav>
+      <a href="index.html">Main</a>
+      <a href="home.html">Home</a>
+      <a href="resources.html">Resources</a>
+      <a href="selfhelp.html">Self-Help</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h2>MindEase Community</h2>
+    <p>Connect with other students, share your experiences, and support one another.  
+    Together, we grow stronger 🌱</p>
+  </section>
+
+  <div class="community-container">
+    <h3>Share Your Thoughts or Ask for Advice</h3>
+
+    <div class="post-form">
+      <input type="text" id="name" placeholder="Your Name (optional)">
+      <textarea id="message" rows="4" placeholder="Write your message..."></textarea>
+      <button onclick="addPost()">Post</button>
+    </div>
+
+    <div id="postContainer">
+      <p class="no-posts">No posts yet. Be the first to share!</p>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2025 MindEase | A Safe Space for Student Support</p>
+  </footer>
+
+  <script>
+    const postContainer = document.getElementById("postContainer");
+
+    function addPost() {
+      const name = document.getElementById("name").value.trim() || "Anonymous";
+      const message = document.getElementById("message").value.trim();
+
+      if (message === "") {
+        alert("⚠️ Please write something before posting.");
+        return;
+      }
+
+      const postDiv = document.createElement("div");
+      postDiv.classList.add("post");
+      postDiv.innerHTML = `<h4>${name}</h4><p>${message}</p>`;
+
+      if (document.querySelector(".no-posts")) {
+        document.querySelector(".no-posts").remove();
+      }
+      postContainer.prepend(postDiv);
+
+      const posts = JSON.parse(localStorage.getItem("mindease_posts") || "[]");
+      posts.unshift({ name, message });
+      localStorage.setItem("mindease_posts", JSON.stringify(posts));
+
+      document.getElementById("message").value = "";
+      document.getElementById("name").value = "";
+    }
+
+    window.onload = function() {
+      const posts = JSON.parse(localStorage.getItem("mindease_posts") || "[]");
+      if (posts.length > 0) {
+        document.querySelector(".no-posts")?.remove();
+        posts.forEach(p => {
+          const postDiv = document.createElement("div");
+          postDiv.classList.add("post");
+          postDiv.innerHTML = `<h4>${p.name}</h4><p>${p.message}</p>`;
+          postContainer.appendChild(postDiv);
+        });
+      }
+    };
+  </script>
+
+<script src="https://cdn.botpress.cloud/webchat/v3.3/inject.js"></script>
+<script src="https://files.bpcontent.cloud/2025/10/13/05/20251013053713-P1K771RH.js" defer></script>
+<script>
+  window.botpressWebChat?.init({
+    botName: 'Student Assistant',    
+    bubbleBackground: '#0078ff',     
+    showConversationsButton: true,   
+    showCloseButton: true            
+  });
+</script>
+</body>
+</html>

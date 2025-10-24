@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MindEase | Helplines</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #d0f0fd, #e0f7fa);
+      color: #2b3a55;
+      overflow-x: hidden;
+    }
+
+    header {
+      background: rgba(255,255,255,0.95);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 50px;
+      backdrop-filter: blur(10px);
+    }
+
+    header h1 {
+      font-size: 28px;
+      color: #0288d1;
+      margin: 0;
+    }
+
+    nav a {
+      color: #2b3a55;
+      text-decoration: none;
+      margin: 0 15px;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+
+    nav a:hover {
+      color: #0288d1;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 80px 20px;
+      background: linear-gradient(to bottom, #e0f7fa, #f5fbff);
+    }
+
+    .hero h2 {
+      font-size: 42px;
+      color: #0288d1;
+      margin-bottom: 10px;
+      animation: fadeIn 1.5s ease-in-out;
+    }
+
+    .hero p {
+      font-size: 18px;
+      color: #4b5563;
+      max-width: 800px;
+      margin: auto;
+      animation: fadeIn 2s ease-in-out;
+    }
+
+    .helpline-container {
+      max-width: 900px;
+      margin: 50px auto;
+      padding: 0 20px;
+    }
+
+    .helpline-card {
+      background: #d0f0fd;
+      padding: 25px 20px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .helpline-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 18px rgba(0,0,0,0.15);
+    }
+
+    .helpline-card h3 {
+      color: #0288d1;
+      margin-bottom: 10px;
+    }
+
+    .helpline-card p {
+      font-size: 15px;
+      color: #333;
+      margin: 4px 0;
+    }
+
+    footer {
+      background: #0288d1;
+      color: white;
+      text-align: center;
+      padding: 15px 0;
+      margin-top: 40px;
+    }
+
+    @keyframes fadeIn {
+      from {opacity:0; transform: translateY(20px);}
+      to {opacity:1; transform: translateY(0);}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>MindEase</h1>
+    <nav>
+      <a href="index.html">Main</a>
+      <a href="home.html">Home</a>
+      <a href="resources.html">Resources</a>
+      <a href="selfhelp.html">Self-Help</a>
+      <a href="community.html">Community</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h2>Helplines & Emergency Contacts</h2>
+    <p>Find immediate support and guidance for mental health concerns. Reach out if you or someone you know is struggling.</p>
+  </section>
+
+  <div class="helpline-container">
+    <div class="helpline-card">
+      <h3>National Student Helpline</h3>
+      <p>📞 1800-123-4567</p>
+      <p>Available 24/7 to provide guidance and support for students.</p>
+    </div>
+
+    <div class="helpline-card">
+      <h3>Licensed Counselor</h3>
+      <p>📞 98765-43210</p>
+      <p>Email: counselor@mindease.com</p>
+      <p>Professional counseling support for mental health issues.</p>
+    </div>
+
+    <div class="helpline-card">
+      <h3>Suicide Prevention Helpline</h3>
+      <p>📞 022-2754-6669</p>
+      <p>Immediate assistance for crisis situations and emotional distress.</p>
+    </div>
+
+    <div class="helpline-card">
+      <h3>Emergency Services</h3>
+      <p>📞 112</p>
+      <p>Call for any emergency situations requiring immediate attention.</p>
+    </div>
+
+    <div class="helpline-card">
+      <h3>Online Chat Support</h3>
+      <p>🌐 www.mentalhealthsupport.com/chat</p>
+      <p>Chat with licensed professionals online for confidential support.</p>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2025 MindEase | Connecting Students to Support</p>
+  </footer>
+
+<script src="https://cdn.botpress.cloud/webchat/v3.3/inject.js"></script>
+<script src="https://files.bpcontent.cloud/2025/10/13/05/20251013053713-P1K771RH.js" defer></script>
+<script>
+  window.botpressWebChat?.init({
+    botName: 'Student Assistant',    
+    bubbleBackground: '#0078ff',     
+    showConversationsButton: true,   
+    showCloseButton: true            
+  });
+</script>
+</body>
+</html>

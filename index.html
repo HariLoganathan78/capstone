@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MindEase - Student Mental Health Portal</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #a1c4fd, #c2e9fb);
+      height: 100vh;
+      overflow: hidden;
+      position: relative;
+    }
+
+    header {
+      position: fixed;
+      width: 100%;
+      top: 0;
+      padding: 20px 50px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      backdrop-filter: blur(10px);
+      background: rgba(255, 255, 255, 0.3);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      transition: background 0.3s ease;
+      z-index: 50;
+    }
+
+    header:hover {
+      background: rgba(255, 255, 255, 0.5);
+    }
+
+    .logo {
+      font-size: 28px;
+      color: #1e3a8a;
+      font-weight: 700;
+    }
+
+    nav a {
+      color: #1e3a8a;
+      text-decoration: none;
+      margin: 0 15px;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: #2563eb;
+    }
+
+    .hero {
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 0 20px;
+      color: #1e3a8a;
+      position: relative;
+      z-index: 10;
+    }
+
+    .hero-content h2 {
+      font-size: 3rem;
+      margin-bottom: 20px;
+      animation: fadeInDown 1s ease;
+    }
+
+    .hero-content p {
+      font-size: 1.1rem;
+      max-width: 700px;
+      margin: 0 auto 30px;
+      animation: fadeInUp 1.2s ease;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+    }
+
+    .btn {
+      text-decoration: none;
+      padding: 12px 30px;
+      border-radius: 30px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .explore {
+      background: #1e3a8a;
+      color: white;
+    }
+
+    .explore:hover {
+      background: #2563eb;
+    }
+
+    .help {
+      background: white;
+      color: #1e3a8a;
+      border: 2px solid #1e3a8a;
+    }
+
+    .help:hover {
+      background: #1e3a8a;
+      color: white;
+    }
+
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 768px) {
+      .hero-content h2 {
+        font-size: 2.2rem;
+      }
+      header {
+        flex-direction: column;
+      }
+      nav {
+        margin-top: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="main" class="hidden">
+    <header>
+      <h1 class="logo">MindEase</h1>
+      <nav>
+        <a href="home.html">Home</a>
+        <a href="resources.html">Resources</a>
+        <a href="selfhelp.html">Self-Help</a>
+        <a href="community.html">Community</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="hero-content">
+        <h2>Find Peace. Find Support.</h2>
+        <p>Your one-stop portal for mental health awareness, self-help tools, and professional resources designed for students.</p>
+        <div class="hero-buttons">
+          <a href="resources.html" class="btn explore">Explore Resources</a>
+          <a href="helpline.html" class="btn help">Get Help Now</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+<script src="https://cdn.botpress.cloud/webchat/v3.3/inject.js"></script>
+<script src="https://files.bpcontent.cloud/2025/10/13/05/20251013053713-P1K771RH.js" defer></script>
+<script>
+  window.botpressWebChat?.init({
+    botName: 'Student Assistant',    
+    bubbleBackground: '#0078ff',     
+    showConversationsButton: true,   
+    showCloseButton: true            
+  });
+</script>
+</body>
+</html>

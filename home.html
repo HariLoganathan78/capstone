@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MindEase - Home</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+
+    body {
+      background: linear-gradient(135deg, #a8edea, #fed6e3);
+      color: #1e1e2f;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.35);
+      backdrop-filter: blur(12px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 60px;
+      box-shadow: 0 4px 25px rgba(0, 0, 0, 0.1);
+      z-index: 1000;
+    }
+
+    header h1 {
+      color: #4a47a3;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      animation: slideRight 1s ease forwards;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #1e1e2f;
+      margin: 0 20px;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: #4a47a3;
+      text-shadow: 0 0 10px rgba(74,71,163,0.4);
+    }
+
+    .glow {
+      position: absolute;
+      width: 400px;
+      height: 400px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(139,233,253,0.4), transparent 70%);
+      filter: blur(100px);
+      animation: moveGlow 15s infinite alternate ease-in-out;
+      z-index: 0;
+    }
+
+    @keyframes moveGlow {
+      0% { top: 10%; left: 20%; }
+      50% { top: 60%; left: 60%; }
+      100% { top: 30%; left: 40%; }
+    }
+
+    .hero {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      text-align: center;
+      padding: 0 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero h2 {
+      font-size: 3.5rem;
+      background: linear-gradient(90deg, #4a47a3, #6a85b6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      opacity: 0;
+      animation: fadeSlideUp 1.5s ease forwards 0.5s;
+    }
+
+    .hero p {
+      max-width: 800px;
+      font-size: 1.2rem;
+      margin-top: 15px;
+      line-height: 1.6;
+      color: #333;
+      opacity: 0;
+      animation: fadeSlideUp 1.5s ease forwards 1s;
+    }
+
+    .hero button {
+      margin-top: 40px;
+      padding: 15px 35px;
+      font-size: 18px;
+      border: none;
+      border-radius: 30px;
+      background: linear-gradient(90deg, #4a47a3, #6a85b6);
+      color: white;
+      cursor: pointer;
+      transition: 0.4s;
+      opacity: 0;
+      animation: fadeSlideUp 1.5s ease forwards 1.5s;
+    }
+
+    .hero button:hover {
+      background: linear-gradient(90deg, #6a85b6, #4a47a3);
+      box-shadow: 0 0 20px rgba(74,71,163,0.5);
+      transform: scale(1.05);
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes slideRight {
+      0% { opacity: 0; transform: translateX(-50px); }
+      100% { opacity: 1; transform: translateX(0); }
+    }
+
+    section {
+      padding: 100px 60px;
+      position: relative;
+      z-index: 1;
+    }
+
+    section h3 {
+      text-align: center;
+      font-size: 2.2rem;
+      color: #4a47a3;
+      margin-bottom: 20px;
+      animation: fadeSlideUp 1s ease;
+    }
+
+    section p.section-desc {
+      text-align: center;
+      color: #333;
+      font-size: 1.1rem;
+      max-width: 800px;
+      margin: 0 auto 50px;
+      line-height: 1.6;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .feature-box {
+      background: rgba(255,255,255,0.5);
+      border-radius: 20px;
+      padding: 30px;
+      text-align: center;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+      transition: 0.4s;
+      transform: translateY(40px);
+      opacity: 0;
+    }
+
+    .feature-box.visible {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .feature-box:hover {
+      transform: scale(1.05);
+      box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+    }
+
+    .feature-box h4 {
+      color: #4a47a3;
+      font-size: 20px;
+      margin-bottom: 15px;
+    }
+
+    .feature-box p {
+      font-size: 16px;
+      color: #333;
+      line-height: 1.5;
+    }
+
+    .testimonials {
+      background: rgba(255,255,255,0.4);
+      border-radius: 20px;
+      padding: 60px 30px;
+      max-width: 900px;
+      margin: 60px auto;
+      box-shadow: 0 0 30px rgba(0,0,0,0.1);
+      transform: translateY(40px);
+      opacity: 0;
+      transition: all 1s ease;
+    }
+
+    .testimonials.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .testimonial {
+      font-style: italic;
+      color: #333;
+      line-height: 1.7;
+      margin-bottom: 30px;
+    }
+
+    .testimonial strong {
+      color: #4a47a3;
+    }
+
+    footer {
+      text-align: center;
+      padding: 40px;
+      background: rgba(255, 255, 255, 0.3);
+      font-size: 14px;
+      color: #333;
+      backdrop-filter: blur(10px);
+    }
+
+    @media (max-width: 768px) {
+      header { flex-direction: column; padding: 15px 20px; }
+      nav { margin-top: 10px; }
+      .hero h2 { font-size: 2.2rem; }
+      section { padding: 80px 30px; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="glow"></div>
+
+  <header>
+    <h1>MindEase</h1>
+    <nav>
+      <a href="index.html">Main</a>
+      <a href="resources.html">Resources</a>
+      <a href="selfhelp.html">Self-Help</a>
+      <a href="community.html">Community</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h2>Your Path to Calmness & Clarity</h2>
+    <p>
+      Many students struggle to find accessible, reliable mental health resources and support,
+      leading to unaddressed stress, anxiety, and depression. MindEase provides a safe space
+      with curated tools, expert guidance, and self-help materials to help you take care of your mind.
+    </p>
+    <button onclick="document.getElementById('features').scrollIntoView({behavior:'smooth'})">Explore More</button>
+  </section>
+
+  <section id="features">
+    <h3>Why Choose MindEase?</h3>
+    <p class="section-desc">MindEase brings together everything a student needs to nurture mental well-being — from awareness to action.</p>
+
+    <div class="features">
+      <div class="feature-box"><h4>🧘 Self-Help Tools</h4><p>Access guided meditation, breathing exercises, and journaling prompts to ease your mind and build emotional balance.</p></div>
+      <div class="feature-box"><h4>💬 24x7 Helpline</h4><p>Connect instantly with verified mental health professionals and local helplines for confidential support whenever you need it.</p></div>
+      <div class="feature-box"><h4>📚 Curated Resources</h4><p>Explore articles, podcasts, and expert videos designed to help students manage stress, anxiety, and emotional well-being.</p></div>
+      <div class="feature-box"><h4>👥 Peer Community</h4><p>Join a supportive online community where students share experiences and motivate each other in a safe environment.</p></div>
+    </div>
+  </section>
+
+  <section class="testimonials" id="testimonials">
+    <h3>What Students Say</h3>
+    <p class="testimonial">“MindEase helped me realize that I wasn’t alone in my anxiety. The resources and exercises here made a real difference.”<br><strong>– Priya, Computer Science Student</strong></p>
+    <p class="testimonial">“The helpline and professional links were a lifesaver during exam season. It’s the perfect student companion.”<br><strong>– Arjun, Information Technology</strong></p>
+    <p class="testimonial">“I love the mindfulness activities! The calm design and gentle reminders to care for myself are amazing.”<br><strong>– Meera, Cybersecurity</strong></p>
+  </section>
+
+  <footer>© 2025 MindEase | Empowering Student Wellness</footer>
+
+  <script>
+    window.addEventListener('scroll', () => {
+      document.querySelectorAll('.feature-box, .testimonials').forEach(el => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight - 100) {
+          el.classList.add('visible');
+        }
+      });
+    });
+  </script>
+
+<script src="https://cdn.botpress.cloud/webchat/v3.3/inject.js"></script>
+<script src="https://files.bpcontent.cloud/2025/10/13/05/20251013053713-P1K771RH.js" defer></script>
+<script>
+  window.botpressWebChat?.init({
+    botName: 'Student Assistant',    
+    bubbleBackground: '#0078ff',     
+    showConversationsButton: true,   
+    showCloseButton: true            
+  });
+</script>
+</body>
+</html>
